@@ -9,6 +9,7 @@ from nltk.corpus import stopwords, wordnet
 from nltk.stem import WordNetLemmatizer
 from groq import Groq
 
+
 # ========== Setup ==========
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
