@@ -8,6 +8,8 @@ import nltk
 from nltk.corpus import stopwords, wordnet
 from nltk.stem import WordNetLemmatizer
 from groq import Groq
+import os
+
 
 
 # ========== Setup ==========
@@ -19,7 +21,7 @@ stop_words = set(stopwords.words("english"))
 lemmatizer = WordNetLemmatizer()
 
 # ========== Groq Setup ==========
-GROQ_API_KEY = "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"  # 🔐 Replace this with your actual Groq key
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 client = Groq(api_key=GROQ_API_KEY)
 
 # ========== Tokenizer ==========
