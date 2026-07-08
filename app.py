@@ -37,13 +37,20 @@ lemmatizer = WordNetLemmatizer()
 
 
 
+import os
 import streamlit as st
+from dotenv import load_dotenv
 
-GROQ_API_KEY = st.secrets["GROQ_API_KEY"]
+load_dotenv()
+
+try:
+    GROQ_API_KEY = st.secrets["GROQ_API_KEY"]  # Streamlit Cloud
+except Exception:
+    GROQ_API_KEY = os.getenv("GROQ_API_KEY")   # Local .env
 
 if not GROQ_API_KEY:
-    raise ValueError("GROQ_API_KEY not found in environment variables. Please set it in the .env file.")
-
+    st.error("GROQ_API_KEY is missing. Please add it to Streamlit Secrets or your .env file.")
+    st.stop()
 client = Groq(api_key=GROQ_API_KEY)
 
 # Initialize session state for chat input
